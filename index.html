@@ -2,72 +2,167 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#061426">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061522">
 <title>JARVIS MOBILE</title>
 <style>
-:root{color-scheme:dark;--cyan:#48dfff;--blue:#168cff;--muted:#91b8d2}
+:root{color-scheme:dark;--cyan:#48dfff;--blue:#087db5;--muted:#91aabd}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#123b61 0,#07182b 42%,#020711 100%);color:#eafaff;font-family:Arial, sans-serif}
-main{width:min(100%,760px);margin:auto;padding:22px 16px 32px}
-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #2c7197;padding:8px 2px 16px}
-.brand{letter-spacing:.22em;font-size:1.05rem;font-weight:700;color:#bcefff}
-.status{font-size:.72rem;color:#79e8ff;border:1px solid #257ba5;border-radius:20px;padding:7px 10px}
-h1{text-align:center;font-size:1.7rem;letter-spacing:.12em;margin:28px 0 4px;text-shadow:0 0 18px #1bbdff}
-.sub{text-align:center;color:var(--muted);font-size:.8rem;letter-spacing:.16em}
-.core-wrap{display:grid;place-items:center;margin:26px auto 22px}
-.core{width:190px;height:190px;border-radius:50%;border:1px solid #4edcff;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#1d9ccc 0,#0a4368 34%,#06182d 67%);box-shadow:0 0 22px #139edb, inset 0 0 28px #2bcfff66}
-.core:before,.core:after{content:"";position:absolute;border:1px solid #43cfff;border-radius:50%;inset:-13px;transform:rotateX(68deg);box-shadow:0 0 14px #168cff}
-.core:after{inset:-25px;transform:rotateY(68deg);opacity:.65}
-.core span{font-size:2.7rem;color:#d9faff;text-shadow:0 0 20px #fff}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
-.panel{border:1px solid #21658b;background:#071b30cc;border-radius:12px;padding:13px;box-shadow:inset 0 0 18px #0a6b9b22}
-.panel b{display:block;color:#a8eaff;font-size:.78rem;letter-spacing:.1em;margin-bottom:7px}
-.panel small{color:#8eafc6}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-button{border:1px solid #4bdcff;background:#083657;color:#e8fbff;border-radius:10px;padding:12px 15px;font-weight:700;cursor:pointer;flex:1}
-button.primary{background:linear-gradient(135deg,#0879b8,#06416b);box-shadow:0 0 15px #159bd955}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#07345a 0,#061522 48%,#020812 100%);color:#e9faff;font-family:Arial, sans-serif}
+main{width:min(100%,760px);margin:auto;padding:22px 18px 34px}
+header{text-align:center;padding:12px 0 22px}
+.brand{letter-spacing:.28em;color:#9beeff;font-weight:700;font-size:13px}
+.core{width:170px;height:170px;margin:12px auto 18px;border:2px solid #35cfff;border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 25px #009eea,inset 0 0 28px #007dbb66}
+.core:before,.core:after{content:"";position:absolute;border:1px solid #43d9ff;border-radius:50%;width:205px;height:75px;transform:rotate(25deg);box-shadow:0 0 12px #00aaff88}
+.core:after{transform:rotate(-65deg);width:95px;height:205px}
+.core span{font-size:58px;color:#d9fbff;text-shadow:0 0 20px #39dfff;z-index:1}
+h1{font-size:22px;letter-spacing:.12em;text-align:center;margin:0}
+.sub{text-align:center;color:var(--muted);font-size:13px;margin:8px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.panel{border:1px solid #247a9c;background:#071e31d9;border-radius:16px;padding:16px;box-shadow:inset 0 0 18px #006a9b18}
+.panel b{display:block;color:#9deaff;font-size:13px;letter-spacing:.12em;margin-bottom:10px}
+.panel span{color:#c3d6e4;line-height:1.45}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+button{border:1px solid #52dfff;border-radius:13px;background:linear-gradient(135deg,#087eae,#073858);color:#f1fcff;padding:16px 10px;font-size:15px;font-weight:700;box-shadow:0 0 12px #00aaff30}
 button:active{transform:scale(.98)}
-form{display:flex;gap:8px}
-input{min-width:0;flex:1;background:#041323;border:1px solid #286487;border-radius:10px;padding:13px;color:white;font-size:1rem}
-#reply{min-height:55px;line-height:1.45;color:#d6f5ff}
-footer{text-align:center;color:#7195ad;font-size:.72rem;margin-top:22px}
-@media(min-width:560px){.grid{grid-template-columns:repeat(4,1fr)}}
+button.secondary{background:#071d30}
+button:disabled{opacity:.5}
+.command{display:flex;gap:10px;margin:12px 0}
+input{min-width:0;flex:1;background:#061727;border:1px solid #26718e;border-radius:12px;padding:15px;color:white;font-size:16px}
+.response{min-height:125px;font-size:18px;line-height:1.55}
+.small{font-size:12px;color:var(--muted);line-height:1.5;text-align:center;margin-top:16px}
+select{width:100%;margin-top:8px;background:#061727;color:#eafaff;border:1px solid #26718e;border-radius:10px;padding:12px;font-size:14px}
+@media(max-width:390px){.core{width:145px;height:145px}.core:before{width:175px}.core:after{height:175px}.grid{gap:9px}.panel{padding:13px}}
 </style>
 </head>
 <body>
 <main>
-<header><div class="brand">J.A.R.V.I.S.</div><div class="status" id="status">● SISTEMA EN ESPERA</div></header>
-<h1>JARVIS MOBILE</h1><div class="sub">PANEL DE CONTROL · PROTOTIPO 1.0</div>
-<div class="core-wrap"><div class="core"><span>J</span></div></div>
-<div class="grid">
-<div class="panel"><b>ESTADO</b><small id="state">En espera</small></div>
-<div class="panel"><b>VOZ</b><small id="voiceState">No activada</small></div>
-<div class="panel"><b>MEMORIA</b><small>Prototipo local</small></div>
-<div class="panel"><b>CONEXIÓN IA</b><small>Pendiente de configurar</small></div>
+<header>
+  <div class="brand">STARK-STYLE PERSONAL ASSISTANT</div>
+  <div class="core"><span>J</span></div>
+  <h1>JARVIS MOBILE</h1>
+  <p class="sub">Sistema de asistencia personal</p>
+</header>
+
+<section class="grid">
+  <div class="panel"><b>ESTADO</b><span id="status">En espera</span></div>
+  <div class="panel"><b>VOZ</b><span id="voiceStatus">Preparando voz</span></div>
+  <div class="panel"><b>IDIOMA</b><span>Español</span></div>
+  <div class="panel"><b>CONEXIÓN IA</b><span>Modo local de demostración</span></div>
+</section>
+
+<div class="actions">
+  <button id="speakBtn">🎙 HABLAR</button>
+  <button class="secondary" id="testBtn">🔊 PRUEBA DE VOZ</button>
 </div>
-<div class="controls">
-<button class="primary" id="listen">🎙 HABLAR</button>
-<button id="speak">🔊 PRUEBA DE VOZ</button>
+
+<div class="command">
+  <input id="commandInput" placeholder="Escriba una orden..." autocomplete="off">
+  <button id="sendBtn">ENVIAR</button>
 </div>
-<form id="ask"><input id="command" placeholder="Escribe una orden..." autocomplete="off"><button type="submit">ENVIAR</button></form>
-<div class="panel" style="margin-top:12px"><b>RESPUESTA DE JARVIS</b><div id="reply">A la espera de sus instrucciones, señor.</div></div>
-<footer>El micrófono solo se activa al pulsar HABLAR. Este prototipo aún no está conectado a un modelo de IA.</footer>
+
+<section class="panel response">
+  <b>RESPUESTA DE JARVIS</b>
+  <div id="response">A la espera de sus instrucciones, señor.</div>
+</section>
+
+<section class="panel" style="margin-top:12px">
+  <b>CONFIGURACIÓN DE VOZ</b>
+  <span>Voz preferida: masculina en español, si el dispositivo dispone de ella.</span>
+  <select id="voiceSelect" aria-label="Seleccionar voz"></select>
+  <div class="small" style="text-align:left">La voz depende de las voces instaladas en Android y Chrome. Si no aparece una voz masculina en español, configure o instale otra voz desde los ajustes de texto a voz del teléfono.</div>
+</section>
+
+<p class="small">El micrófono solo se activa al pulsar HABLAR. Esta versión no escucha continuamente ni se activa con la palabra «JARVIS» cuando la página está cerrada.</p>
 </main>
 <script>
-const statusEl=document.getElementById('status'), stateEl=document.getElementById('state'), voiceEl=document.getElementById('voiceState'), reply=document.getElementById('reply');
-function say(text){reply.textContent=text;if('speechSynthesis' in window){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='es-ES';speechSynthesis.speak(u)}}
-document.getElementById('speak').onclick=()=>say('Buenos días, señor. Sistemas de voz operativos. A la espera de sus instrucciones.');
-document.getElementById('ask').onsubmit=e=>{e.preventDefault();let v=document.getElementById('command').value.trim();if(v)say('He recibido su mensaje: '+v+'. El cerebro de inteligencia artificial todavía no está conectado.');};
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-document.getElementById('listen').onclick=()=>{
- if(!SR){say('Este navegador no ofrece reconocimiento de voz compatible. Pruebe con Chrome actualizado.');return}
- let r=new SR();r.lang='es-ES';r.interimResults=false;r.maxAlternatives=1;
- statusEl.textContent='● ESCUCHANDO';stateEl.textContent='Escuchando';voiceEl.textContent='Micrófono activo';
- r.onresult=e=>{let t=e.results[0][0].transcript;document.getElementById('command').value=t;say('He entendido: '+t+'. El cerebro de inteligencia artificial todavía no está conectado.')};
- r.onerror=()=>{statusEl.textContent='● SISTEMA EN ESPERA';stateEl.textContent='En espera';voiceEl.textContent='No disponible';reply.textContent='No se pudo acceder al reconocimiento de voz. Compruebe los permisos del micrófono.'};
- r.onend=()=>{statusEl.textContent='● SISTEMA EN ESPERA';stateEl.textContent='En espera';voiceEl.textContent='No activada'};
- try{r.start()}catch(err){say('No se pudo iniciar el micrófono. Inténtelo de nuevo.')}
-};
+const $ = id => document.getElementById(id);
+const statusEl = $('status'), voiceStatus = $('voiceStatus'), responseEl = $('response');
+let voices = [], selectedVoice = null, recognition = null;
+
+function isLikelyMaleSpanish(v){
+  const s = (v.name + ' ' + v.lang).toLowerCase();
+  return /es[-_]/.test(s) && /(male|mascul|jorge|diego|pablo|raul|raúl|alvaro|álvaro|enrique|man|andres|andrés)/i.test(s);
+}
+function loadVoices(){
+  voices = speechSynthesis.getVoices();
+  const select = $('voiceSelect');
+  select.innerHTML = '';
+  if(!voices.length){
+    const opt = document.createElement('option'); opt.textContent='Voces del dispositivo no disponibles todavía'; opt.value='';
+    select.appendChild(opt); voiceStatus.textContent='Voz del dispositivo'; return;
+  }
+  const spanish = voices.filter(v => /^es([_-]|$)/i.test(v.lang));
+  const options = spanish.length ? spanish : voices;
+  options.forEach(v=>{
+    const opt=document.createElement('option');
+    opt.value=String(voices.indexOf(v));
+    opt.textContent=v.name+' ('+v.lang+')';
+    select.appendChild(opt);
+  });
+  const preferred=options.find(isLikelyMaleSpanish) || options.find(v=>/^es[-_]ES/i.test(v.lang)) || options[0];
+  selectedVoice=preferred;
+  select.value=String(voices.indexOf(preferred));
+  voiceStatus.textContent=preferred.name;
+}
+if('speechSynthesis' in window){
+  loadVoices();
+  speechSynthesis.onvoiceschanged=loadVoices;
+}else{
+  voiceStatus.textContent='Síntesis de voz no compatible';
+}
+$('voiceSelect').addEventListener('change',()=>{
+  selectedVoice=voices[Number($('voiceSelect').value)] || null;
+  if(selectedVoice) voiceStatus.textContent=selectedVoice.name;
+});
+function speak(text){
+  if(!('speechSynthesis' in window)){responseEl.textContent=text+' (La síntesis de voz no está disponible en este navegador.)';return;}
+  speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang=selectedVoice?.lang || 'es-ES';
+  if(selectedVoice) utterance.voice=selectedVoice;
+  utterance.rate=0.92;
+  utterance.pitch=0.82;
+  utterance.volume=1;
+  utterance.onstart=()=>{voiceStatus.textContent='Hablando';};
+  utterance.onend=()=>{voiceStatus.textContent=selectedVoice?.name || 'Lista';};
+  utterance.onerror=()=>{voiceStatus.textContent='Voz no disponible';};
+  speechSynthesis.speak(utterance);
+}
+function answer(text){
+  const q=text.toLowerCase().trim();
+  let reply;
+  if(/^(hola|buenos días|buenas tardes|buenas noches)/.test(q)) reply='Buenos días, señor. Sistemas operativos. ¿En qué puedo ayudarle?';
+  else if(q.includes('cómo te llamas') || q.includes('quién eres')) reply='Soy JARVIS, su asistente personal. Estoy a la espera de sus instrucciones, señor.';
+  else if(q.includes('hora')) reply='Puede consultar la hora actual en la barra superior de su dispositivo, señor.';
+  else if(q.includes('ayuda') || q.includes('qué puedes hacer')) reply='En esta versión puedo recibir órdenes por voz o texto y responder a unas funciones básicas. La conexión con un modelo de inteligencia artificial será el siguiente módulo.';
+  else if(q.includes('estado')) reply='Todos los módulos locales están en espera. La conexión con inteligencia artificial todavía no está configurada.';
+  else reply='He recibido su instrucción: '+text+'. Esta función requiere conectar JARVIS a un servicio de inteligencia artificial para poder responder con conocimiento general.';
+  responseEl.textContent=reply; speak(reply); statusEl.textContent='Orden procesada';
+}
+$('sendBtn').addEventListener('click',()=>{
+  const text=$('commandInput').value.trim();
+  if(!text){responseEl.textContent='Indique una orden, señor.';return;}
+  answer(text);
+});
+$('commandInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('sendBtn').click();});
+$('testBtn').addEventListener('click',()=>speak('Buenos días, señor. Soy JARVIS. Sistemas de voz operativos. A la espera de sus instrucciones.'));
+$('speakBtn').addEventListener('click',()=>{
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SpeechRecognition){responseEl.textContent='El reconocimiento de voz no es compatible con este navegador. Utilice el campo de texto.';return;}
+  if(recognition){recognition.stop();recognition=null;}
+  recognition=new SpeechRecognition();
+  recognition.lang='es-ES'; recognition.interimResults=false; recognition.maxAlternatives=1;
+  recognition.onstart=()=>{statusEl.textContent='Escuchando';responseEl.textContent='Le escucho, señor.';};
+  recognition.onresult=e=>{
+    const transcript=e.results[0][0].transcript;
+    $('commandInput').value=transcript;
+    answer(transcript);
+  };
+  recognition.onerror=e=>{statusEl.textContent='En espera';responseEl.textContent='No he podido reconocer la orden. Compruebe el permiso del micrófono e inténtelo de nuevo.';};
+  recognition.onend=()=>{if(statusEl.textContent==='Escuchando')statusEl.textContent='En espera';};
+  recognition.start();
+});
 </script>
-</body></html>
+</body>
+</html>
